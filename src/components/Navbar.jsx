@@ -5,7 +5,7 @@ import { useThemeMode } from '../context/ThemeContext'
 import { useProgress } from '../context/ProgressContext'
 import { getAllChapters } from '../data/courseData'
 
-const GITHUB_URL = 'https://github.com/'
+const GITHUB_URL = 'https://github.com/abhi-patil-06/React-With-Abhilash'
 
 export default function Navbar({ onMenuClick }) {
   const { mode, toggleMode } = useThemeMode()
@@ -21,12 +21,7 @@ export default function Navbar({ onMenuClick }) {
     if (!query.trim()) return []
     const q = query.toLowerCase()
     return allChapters
-      .filter(
-        (c) =>
-          c.title.toLowerCase().includes(q) ||
-          c.moduleTitle.toLowerCase().includes(q) ||
-          c.status.toLowerCase().includes(q)
-      )
+      .filter((c) => c.title.toLowerCase().includes(q) || c.moduleTitle.toLowerCase().includes(q))
       .slice(0, 8)
   }, [query, allChapters])
 
